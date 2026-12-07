@@ -58,7 +58,7 @@ To embed it in another page:
 <iframe src="https://YOUR-SITE/ny-laymans-ami.html" title="Translate AMIs in NY into layman's terms" style="width:100%;height:2400px;border:0"></iframe>
 ```
 
-If you publish your own copy, change the email address in the "Suggest an improvement" section of `src/ny-laymans-ami.template.html`.
+If you publish your own copy, change the email address in the "Suggest an improvement" section of `src/ny-laymans-ami.template.html`. Also change the `og:url` and `og:image` addresses near the top of that file. LinkedIn and other sites use them to show a preview when someone shares a link to the page.
 
 Add `?theme=dark` for the dark version. Add `?county=36047&level=80` to open on a county (five-digit FIPS code) and income level.
 
