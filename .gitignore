@@ -1,0 +1,19 @@
+# Never commit keys. The GitHub Action reads them from the HUD_TOKEN and BLS_API_KEY repository secrets.
+hud_token.txt
+bls_key.txt
+
+# Local working files
+build/cache/
+*.docx
+*.pdf
+__pycache__/
+.claude/
+
+# Local sample preview (partial data)
+preview-sample.html
+
+# Website artwork kept outside the repository
+tool-tile/
+
+# Internal notes for working sessions
+FINDINGS.md

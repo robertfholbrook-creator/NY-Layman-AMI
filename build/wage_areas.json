@@ -1,0 +1,42 @@
+{
+  "_about": "Where each county's wages come from. BLS publishes occupational wages for metropolitan and nonmetropolitan areas, not counties (county list: https://www.bls.gov/oes/2025/may/ny_counties.htm, May 2025). For the 10 New York counties in BLS's New York-Newark-Jersey City area, the tool uses NYS Department of Labor's smaller Labor Market Regions instead (https://dol.ny.gov/occupational-wages-0). Check this file each spring when BLS publishes new estimates: BLS sometimes moves counties between areas.",
+  "blsYear": "May 2025",
+  "areas": {
+    "bls-0010580": {"source": "BLS", "code": "0010580", "name": "Albany-Schenectady-Troy metropolitan area"},
+    "bls-0013780": {"source": "BLS", "code": "0013780", "name": "Binghamton metropolitan area"},
+    "bls-0015380": {"source": "BLS", "code": "0015380", "name": "Buffalo-Cheektowaga metropolitan area"},
+    "bls-0021300": {"source": "BLS", "code": "0021300", "name": "Elmira metropolitan area"},
+    "bls-0024020": {"source": "BLS", "code": "0024020", "name": "Glens Falls metropolitan area"},
+    "bls-0027060": {"source": "BLS", "code": "0027060", "name": "Ithaca metropolitan area"},
+    "bls-0028740": {"source": "BLS", "code": "0028740", "name": "Kingston metropolitan area"},
+    "bls-0028880": {"source": "BLS", "code": "0028880", "name": "Kiryas Joel-Poughkeepsie-Newburgh metropolitan area"},
+    "bls-0040380": {"source": "BLS", "code": "0040380", "name": "Rochester metropolitan area"},
+    "bls-0045060": {"source": "BLS", "code": "0045060", "name": "Syracuse metropolitan area"},
+    "bls-0046540": {"source": "BLS", "code": "0046540", "name": "Utica-Rome metropolitan area"},
+    "bls-0048060": {"source": "BLS", "code": "0048060", "name": "Watertown-Fort Drum metropolitan area"},
+    "bls-3600001": {"source": "BLS", "code": "3600001", "name": "Capital/Northern New York nonmetropolitan area"},
+    "bls-3600006": {"source": "BLS", "code": "3600006", "name": "Central East New York nonmetropolitan area"},
+    "bls-3600004": {"source": "BLS", "code": "3600004", "name": "Southwest New York nonmetropolitan area"},
+    "dol-000007": {"source": "NYSDOL", "code": "000007", "name": "New York City Labor Market Region"},
+    "dol-000005": {"source": "NYSDOL", "code": "000005", "name": "Long Island Labor Market Region"},
+    "dol-000004": {"source": "NYSDOL", "code": "000004", "name": "Hudson Valley Labor Market Region"}
+  },
+  "counties": {
+    "36001": "bls-0010580", "36003": "bls-3600004", "36005": "dol-000007", "36007": "bls-0013780",
+    "36009": "bls-3600004", "36011": "bls-3600006", "36013": "bls-3600004", "36015": "bls-0021300",
+    "36017": "bls-3600006", "36019": "bls-3600001", "36021": "bls-3600006", "36023": "bls-3600006",
+    "36025": "bls-3600006", "36027": "bls-0028880", "36029": "bls-0015380", "36031": "bls-3600001",
+    "36033": "bls-3600001", "36035": "bls-3600001", "36037": "bls-3600004", "36039": "bls-3600006",
+    "36041": "bls-3600001", "36043": "bls-0046540", "36045": "bls-0048060", "36047": "dol-000007",
+    "36049": "bls-3600001", "36051": "bls-0040380", "36053": "bls-0045060", "36055": "bls-0040380",
+    "36057": "bls-3600001", "36059": "dol-000005", "36061": "dol-000007", "36063": "bls-0015380",
+    "36065": "bls-0046540", "36067": "bls-0045060", "36069": "bls-0040380", "36071": "bls-0028880",
+    "36073": "bls-0040380", "36075": "bls-0045060", "36077": "bls-3600006", "36079": "dol-000004",
+    "36081": "dol-000007", "36083": "bls-0010580", "36085": "dol-000007", "36087": "dol-000004",
+    "36089": "bls-3600001", "36091": "bls-0010580", "36093": "bls-0010580", "36095": "bls-0010580",
+    "36097": "bls-3600004", "36099": "bls-3600004", "36101": "bls-3600004", "36103": "dol-000005",
+    "36105": "bls-3600006", "36107": "bls-0013780", "36109": "bls-0027060", "36111": "bls-0028740",
+    "36113": "bls-0024020", "36115": "bls-0024020", "36117": "bls-0040380", "36119": "dol-000004",
+    "36121": "bls-3600004", "36123": "bls-3600004"
+  }
+}

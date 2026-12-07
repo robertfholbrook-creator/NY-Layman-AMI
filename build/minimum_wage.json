@@ -1,0 +1,9 @@
+{
+  "_about": "New York State minimum wage, used for the part-time sentence when no full-time job fits under an income limit. NYS updates these rates by law or announcement, not through a data feed, so a person must update this file when the rates change (SETUP.md). Source: NYS Department of Labor, https://dol.ny.gov/minimum-wage-0 ; Governor's office, https://governor.ny.gov/new-york-state-minimum-wage-2027 (no statewide change on January 1, 2027).",
+  "effective": "2026-01-01",
+  "high": 17.00,
+  "standard": 16.00,
+  "highLabel": "New York City, Long Island and Westchester County",
+  "highCounties": ["36005", "36047", "36061", "36081", "36085", "36059", "36103", "36119"],
+  "source": "https://dol.ny.gov/minimum-wage-0"
+}

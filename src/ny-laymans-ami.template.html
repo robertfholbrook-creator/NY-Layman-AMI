@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Translate AMIs in NY into layman's terms</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+<style>
+/* Build Upstream Solutions design tokens */
+:root {
+  --surface: #eee9df; --surface-raised: #f5f2eb; --surface-sunken: #e3dccf;
+  --ink: #1b2632; --ink-muted: #4a5664; --accent: #a35139;
+  --primary: #2c3b4d; --on-primary: #eee9df;
+  --highlight: #ffb162; --on-highlight: #1b2632;
+  --hairline: #c9c1b1; --border-strong: #7d7466; --focus: #a35139;
+  --font-sans: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px; --space-6: 32px; --space-7: 48px; --space-8: 64px;
+}
+:root[data-theme="dark"] {
+  --surface: #1b2632; --surface-raised: #2c3b4d; --surface-sunken: #151e28;
+  --ink: #eee9df; --ink-muted: #c9c1b1; --accent: #ffb162;
+  --primary: #ffb162; --on-primary: #1b2632;
+  --hairline: #3a4a5d; --border-strong: #8a96a3; --focus: #ffb162;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--surface); color: var(--ink); font-family: var(--font-sans); font-size: 15px; line-height: 24px; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: var(--space-7) var(--space-6) var(--space-8); }
+h1 { font-size: 44px; line-height: 1.1; font-weight: 500; letter-spacing: -0.02em; margin: 0 0 var(--space-6); max-width: 20ch; }
+.hl { color: var(--on-highlight); padding: 0 .1em; margin: 0 -.04em; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 40' preserveAspectRatio='none'%3E%3Cpath d='M3 9 C40 4 90 7 140 5 S190 6 197 8 L198 31 C160 35 110 33 70 36 S15 34 2 33 Z' fill='%23FFB162'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-size: 100% 52%; background-position: 0 92%; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+h2 { font-size: 30px; line-height: 1.2; font-weight: 500; letter-spacing: -0.01em; margin: 0 0 var(--space-5); }
+h3 { font-size: 18px; line-height: 28px; font-weight: 600; margin: 0 0 var(--space-3); }
+p { margin: 0 0 var(--space-4); }
+.lead { font-size: 18px; line-height: 28px; max-width: 64ch; }
+.muted { color: var(--ink-muted); }
+a { color: var(--accent); text-underline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+section { border-top: 1px solid var(--hairline); padding-top: var(--space-6); margin-top: var(--space-7); }
+.controls { display: flex; flex-wrap: wrap; gap: var(--space-5) var(--space-7); align-items: flex-end; background: var(--surface-raised); border: 1px solid var(--hairline); padding: var(--space-5); margin-top: var(--space-6); }
+.field label { display: block; font-size: 10px; line-height: 14px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-muted); margin-bottom: var(--space-2); }
+select { font: inherit; font-size: 15px; color: var(--ink); background-color: transparent; border: 0; border-bottom: 1px solid var(--border-strong); border-radius: 0; padding: 4px 28px 8px 0; min-width: 240px; appearance: none; cursor: pointer;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: calc(100% - 10px) 50%, calc(100% - 5px) 50%; background-size: 5px 5px; background-repeat: no-repeat; }
+select option { color: #1b2632; background: #f5f2eb; }
+.notice { font-size: 13px; line-height: 20px; color: var(--ink-muted); margin: var(--space-3) 0 0; min-height: 20px; }
+.scenarios { display: grid; gap: 0; margin-top: var(--space-5); }
+.scenario { border-top: 1px solid var(--hairline); padding: var(--space-5) 0; }
+.scenario:last-child { border-bottom: 1px solid var(--hairline); }
+.scenario .who { font-size: 13px; line-height: 20px; color: var(--ink-muted); margin-bottom: var(--space-2); }
+.scenario .sentence { font-size: 22px; line-height: 1.4; font-weight: 500; letter-spacing: -0.005em; max-width: 60ch; margin: 0 0 var(--space-2); }
+.scenario .detail { font-size: 13px; line-height: 20px; color: var(--ink-muted); margin: 0; max-width: 80ch; }
+sup a { text-decoration: none; font-size: 11px; font-weight: 600; padding: 0 1px; }
+.copy { font: inherit; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--ink); background: transparent; border: 1px solid var(--border-strong); padding: 9px 16px; margin-top: var(--space-4); cursor: pointer; }
+.copy:hover { background: var(--surface-raised); }
+.limits { font-size: 13px; line-height: 20px; color: var(--ink-muted); margin: 0 0 var(--space-4); }
+.table-wrap { overflow-x: auto; border: 1px solid var(--hairline); background: var(--surface-raised); }
+table { border-collapse: collapse; width: 100%; font-size: 14px; line-height: 20px; }
+th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--hairline); vertical-align: top; }
+th { font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink); background: var(--surface-sunken); }
+td.num, th.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+tr.group td { background: var(--surface); font-weight: 600; font-size: 13px; color: var(--ink-muted); }
+td .src { font-size: 12px; line-height: 18px; color: var(--ink-muted); }
+td .na { font-size: 13px; color: var(--ink); }
+.fits { font-size: 12px; color: var(--ink-muted); white-space: nowrap; }
+ol.notes { padding-left: 22px; font-size: 13px; line-height: 20px; color: var(--ink-muted); max-width: 90ch; }
+ol.notes li { margin-bottom: var(--space-3); }
+ol.notes li:target { color: var(--ink); }
+.ai-ack { margin-top: var(--space-6); padding: var(--space-4); border: 1px solid var(--hairline); background: var(--surface-raised); font-size: 13px; line-height: 20px; color: var(--ink-muted); }
+.ai-ack h3 { font-size: 14px; color: var(--ink); margin-bottom: var(--space-2); }
+.credit { margin-top: var(--space-5); font-size: 13px; color: var(--ink-muted); }
+.suggest { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4) var(--space-6); margin-top: var(--space-6); padding: var(--space-5); border: 1px solid var(--hairline); background: var(--surface-raised); }
+.suggest h2 { margin: 0; font-size: 20px; line-height: 28px; font-weight: 500; }
+.suggest p { margin: var(--space-2) 0 0; max-width: 62ch; color: var(--ink-muted); }
+.link-btn { font: inherit; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--ink); background: transparent; border: 1px solid var(--border-strong); padding: 11px 18px; text-decoration: none; white-space: nowrap; }
+.link-btn:hover { background: var(--surface); }
+@media (max-width: 640px) {
+  .wrap { padding: var(--space-6) var(--space-4) var(--space-7); }
+  h1 { font-size: 32px; }
+  .scenario .sentence { font-size: 19px; }
+  select { min-width: 0; width: 100%; }
+  .field { width: 100%; }
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>Translate AMIs in NY into <span class="hl">layman's terms</span></h1>
+  <p class="lead">Affordable housing programs set eligibility by Area Median Income (AMI), a figure that few residents use in daily life. This tool restates HUD's income limits for each New York county as the wages of common jobs in that county's area based on current wage data feeds from the U.S. Bureau of Labor Statistics (BLS) and the New York State Department of Labor. It is designed for government officials and affordable housing developers who need to explain a housing plan to renters and homeowners in plain terms.</p>
+  <p class="muted">Select a county and an income level. The tool returns three example households and a table of median wages for each job. Every figure is footnoted to its source.</p>
+
+  <div class="controls">
+    <div class="field">
+      <label for="county">County</label>
+      <select id="county"></select>
+    </div>
+    <div class="field">
+      <label for="level">Income level</label>
+      <select id="level"></select>
+    </div>
+  </div>
+  <p class="notice" id="notice" role="status" aria-live="polite"></p>
+
+  <section aria-labelledby="examples-h">
+    <h2 id="examples-h">Example households</h2>
+    <div class="scenarios" id="scenarios"></div>
+    <button class="copy" id="copy" type="button">Copy the three sentences</button>
+  </section>
+
+  <section aria-labelledby="table-h">
+    <h2 id="table-h">Median wages by job</h2>
+    <p class="limits" id="limits"></p>
+    <div class="table-wrap"><table id="wages"></table></div>
+  </section>
+
+  <section aria-labelledby="notes-h">
+    <h2 id="notes-h">Notes and sources</h2>
+    <ol class="notes" id="notes"></ol>
+    <div class="ai-ack">
+      <h3>AI acknowledgment</h3>
+      <p>This tool was built with help from AI tools. Its figures update automatically from HUD, BLS and the New York State Department of Labor, and no person reviews the figures before they appear here.</p>
+      <p style="margin:0">Check the figures yourself before you rely on them. Data sources listed above.</p>
+    </div>
+    <p class="credit" id="credit"></p>
+  </section>
+
+  <section class="suggest" aria-labelledby="suggest-title">
+    <div>
+      <h2 id="suggest-title">Suggest an improvement</h2>
+      <p>Spotted something wrong, or have an idea that would make this tool more useful? Send it to Build Upstream Solutions at <a href="mailto:rob@buildupstreamsolutions.com?subject=NY%20layman%27s%20AMI%20tool%20suggestion">rob@buildupstreamsolutions.com</a>.</p>
+    </div>
+    <a class="link-btn" href="mailto:rob@buildupstreamsolutions.com?subject=NY%20layman%27s%20AMI%20tool%20suggestion">Email a suggestion &rarr;</a>
+  </section>
+</main>
+
+<script>
+/* Data: the page loads the latest figures from the update feed (DATA_URL), which a monthly job refreshes from
+   HUD, BLS and NYS DOL. If the feed can't be reached or fails a check, the page uses the copy saved below. */
+const SAVED = /*__DATA__*/null;
+const DATA_URL = "__DATA_URL__";
+const HAS_FEED = /^https?:\/\//.test(DATA_URL);
+const HPD_URL = "https://www.nyc.gov/site/hpd/services-and-information/area-median-income.page";
+const params = new URLSearchParams(location.search);
+if (params.get("theme") === "dark") document.documentElement.dataset.theme = "dark";
+
+const HUD_LEVELS = [{ pct: 30, key: "il30", label: "30% of AMI (extremely low income)" },
+                    { pct: 50, key: "il50", label: "50% of AMI (very low income)" },
+                    { pct: 80, key: "il80", label: "80% of AMI (low income)" }];
+const HPD_LEVELS = [{ pct: 60, label: "60% of AMI (NYC HPD)" }, { pct: 100, label: "100% of AMI (NYC HPD)" },
+                    { pct: 120, label: "120% of AMI (NYC HPD)" }];
+const SCENARIOS = [{ size: 1, earners: 1, who: "One earner living alone" },
+                   { size: 2, earners: 1, who: "Single parent with one child, one earner" },
+                   { size: 4, earners: 2, who: "Family of four, two earners" }];
+
+let D = SAVED, usingSaved = true;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const fmt = n => "$" + Math.round(n).toLocaleString("en-US");
+const article = w => (/^[aeiou]/i.test(w) ? "an " : "a ") + w;
+const fnDate = s => { const d = new Date(s + "T12:00:00"); return isNaN(d) ? s : d.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" }); };
+
+function valid(d) {
+  try {
+    return d && d.counties.length === 62 && d.amiAreas.every(a => ["il30", "il50", "il80"].every(k => a[k].length === 8 && a[k].every(v => v > 0)))
+      && d.jobs.length > 10 && d.minWage && d.minWage.high > 0 && d.counties.every(c => d.wages[c.wage] && d.amiAreas.some(a => a.id === c.ami));
+  } catch (e) { return false; }
+}
+
+/* ---------- Figures ---------- */
+function county() { return D.counties.find(c => c.fips === $("county").value); }
+function amiArea(c) { return D.amiAreas.find(a => a.id === c.ami); }
+function levels(c) { return c.hpd ? [...HUD_LEVELS, ...HPD_LEVELS].sort((a, b) => a.pct - b.pct) : HUD_LEVELS; }
+function limit(c, pct, size) {
+  const a = amiArea(c), hud = HUD_LEVELS.find(l => l.pct === pct);
+  return hud ? a[hud.key][size - 1] : Math.round(a.il50[size - 1] * pct / 50);  // NYC HPD: HUD 50% limit scaled
+}
+/* One job's wage for a county: the local median when published and reliable, otherwise the statewide median. */
+function wage(c, job) {
+  const area = D.wageAreas[c.wage], [med, rse] = D.wages[c.wage][job.soc] || [null, null];
+  const state = (D.statewide[job.soc] || [null])[0];
+  if (med && (area.source !== "BLS" || rse === null || rse <= D.rseMax)) return { value: med, local: true, area };
+  const why = med ? "unreliable" : "unpublished";
+  return { value: null, local: false, state, why, rse, area };
+}
+function localJobs(c) {
+  return D.jobs.map(j => ({ job: j, w: wage(c, j) })).filter(x => x.w.local).sort((a, b) => a.w.value - b.w.value);
+}
+function bestSingle(list, cap) {
+  let best = null;
+  for (const x of list) if (x.w.value <= cap && (!best || x.w.value > best.w.value)) best = x;
+  return best;
+}
+/* A full-time earner plus a half-time earner, the half-time pay estimated as half the job's full-time median. */
+function bestHalfPair(list, cap) {
+  let best = null;
+  for (const a of list) for (const b of list) {
+    if (a === b) continue;
+    const s = a.w.value + b.w.value / 2;
+    if (s <= cap && (!best || s > best.sum)) best = { a, b, sum: s };
+  }
+  return best;
+}
+function bestTwoHalf(list, cap) {
+  let best = null;
+  for (let i = 0; i < list.length; i++) for (let k = i + 1; k < list.length; k++) {
+    const s = (list[i].w.value + list[k].w.value) / 2;
+    if (s <= cap && (!best || s > best.sum)) best = { a: list[i], b: list[k], sum: s };
+  }
+  return best;
+}
+function minWage(c) { return D.minWage.highCounties.includes(c.fips) ? D.minWage.high : D.minWage.standard; }
+const fmtRate = n => "$" + n.toFixed(2);
+function bestPair(list, cap) {
+  let best = null;
+  for (let i = 0; i < list.length; i++) for (let k = i + 1; k < list.length; k++) {
+    const s = list[i].w.value + list[k].w.value;
+    if (s <= cap && (!best || s > best.sum)) best = { a: list[i], b: list[k], sum: s };
+  }
+  return best;
+}
+
+/* ---------- Footnotes ---------- */
+let notes = [];
+function note(key, html) {
+  let i = notes.findIndex(n => n.key === key);
+  if (i < 0) { notes.push({ key, html }); i = notes.length - 1; }
+  return `<sup><a href="#n${i + 1}" aria-label="Note ${i + 1}">${i + 1}</a></sup>`;
+}
+function hudNote(c) {
+  const a = amiArea(c);
+  let t = `Income limits: U.S. Department of Housing and Urban Development (HUD), FY${esc(D.hud.year)} income limits for the ${esc(a.name)}, through the <a href="https://www.huduser.gov/portal/dataset/fmr-api.html" target="_blank" rel="noopener">HUD USER API</a>. HUD's median family income for this area is ${fmt(a.mfi)} for a household of four. A household qualifies at a given level if its total income is at or below the limit for its size.`;
+  if (a.isNYC) t += ` This area covers eight counties: the five boroughs, Putnam, Rockland and Westchester. The tool uses the eight-county limits for all of them. HUD also publishes separate limits for Westchester and Rockland as if each county stood alone (42 U.S.C. § 1437a(b)(2)(D)), and some programs located there use those.`;
+  return note("hud", t);
+}
+function hpdNote() {
+  return note("hpd", `NYC HPD levels: the 60%, 100% and 120% limits are calculated from HUD's 50% limit (the 50% limit × the percentage ÷ 50), the method NYC Department of Housing Preservation and Development uses for its published table (<a href="${HPD_URL}" target="_blank" rel="noopener">HPD, Area Median Income</a>). HUD does not publish these levels. The tool offers them for the five boroughs only.`);
+}
+function wageNote(c) {
+  const area = D.wageAreas[c.wage];
+  if (area.source === "NYSDOL") {
+    return note("wage", `Wages: New York State Department of Labor (NYS DOL), Occupational Employment and Wage Statistics for the ${esc(area.name)} (${regionCounties(area)}), median annual wage, data file dated ${fnDate(D.nysdol.fileDate)} (<a href="https://dol.ny.gov/occupational-wages-0" target="_blank" rel="noopener">NYS DOL, Occupational Wages</a>). NYS DOL bases these figures on the BLS survey and adjusts them forward for wage growth using the BLS Employment Cost Index. NYS DOL states that they are not official BLS data. The tool uses NYS DOL regions here because BLS combines these counties with Long Island and northern New Jersey in one area.`);
+  }
+  return note("wage", `Wages: U.S. Bureau of Labor Statistics (BLS), Occupational Employment and Wage Statistics (OEWS), ${esc(D.bls.period)}, median annual wage for the ${esc(area.name)} (${regionCounties(area)}), through the <a href="https://www.bls.gov/developers/" target="_blank" rel="noopener">BLS Public Data API</a>. BLS publishes occupational wages for metropolitan and nonmetropolitan areas, not for single counties (<a href="https://www.bls.gov/oes/" target="_blank" rel="noopener">BLS OEWS</a>). BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.`);
+}
+function regionCounties(area) {
+  const key = Object.keys(D.wageAreas).find(k => D.wageAreas[k] === area);
+  return D.counties.filter(c => c.wage === key).map(c => esc(c.name.replace(" County", ""))).join(", ") + (D.counties.filter(c => c.wage === key).length > 1 ? " counties" : " County");
+}
+function wageMeaningNote() {
+  return note("meaning", `A median wage is the middle wage paid to workers in a job: half earn more and half earn less. It is one worker's pay, not household income. BLS states most annual wages as the hourly wage × 2,080 hours, a full-time, year-round schedule. The sentences pick the job, or pair of jobs, whose median wages come closest to the income limit without going over it, using only jobs with local wage data.`);
+}
+function reliabilityNote() {
+  return note("rse", `Reliability: the tool treats a BLS area wage as unreliable when the relative standard error of the job's mean wage is above ${D.rseMax}%. BLS publishes this error measure for mean wages only, so it also serves as the check for the median. A 30% limit follows the BLS footnote rule for Modeled Wage Estimates (<a href="https://www.bls.gov/mwe/mwe-rse.htm" target="_blank" rel="noopener">BLS</a>) and the reliability standard of the National Center for Health Statistics (<a href="https://www.cdc.gov/nchs/hus/sources-definitions/statistical-reliability.htm" target="_blank" rel="noopener">NCHS</a>). NYS DOL does not publish error measures for its regional wages.`);
+}
+function halfNote() {
+  return note("half", `Half-time: the tool uses a half-time earner only when no pair of full-time jobs fits under the income limit. Half-time means 20 hours a week, or 1,040 hours a year. The tool estimates half-time pay as half of the job's full-time median annual wage, which assumes the same hourly pay at half the hours. Actual part-time pay can differ.`);
+}
+function minWageNote() {
+  const m = D.minWage;
+  return note("minwage", `Minimum wage: New York State minimum wage of ${fmtRate(m.high)} an hour in ${esc(m.highLabel)} and ${fmtRate(m.standard)} an hour in the rest of the state, effective ${fnDate(m.effective)} (<a href="${esc(m.source)}" target="_blank" rel="noopener">NYS Department of Labor, Minimum Wage</a>). The tool shows a minimum wage example only when no full-time job in the list has a median wage at or below the limit. Weekly hours are the income limit ÷ (the hourly minimum wage × 52 weeks), rounded down.`);
+}
+function stateNote() {
+  return note("state", `Statewide figures: BLS, OEWS, ${esc(D.bls.period)}, median annual wage for New York State. The tool shows the statewide median when no local median is published or the local figure fails the reliability check, and leaves that job out of the example sentences.`);
+}
+
+/* ---------- Render ---------- */
+function render() {
+  notes = [];
+  const c = county(), pct = +$("level").value, a = amiArea(c), lvl = levels(c).find(l => l.pct === pct);
+  const isHpd = !HUD_LEVELS.some(l => l.pct === pct);
+  const refs = () => hudNote(c) + (isHpd ? hpdNote() : "") + wageNote(c) + wageMeaningNote();
+  const list = localJobs(c);
+  const place = esc(c.name);
+  const lvlText = `${pct}% AMI`;
+
+  $("scenarios").innerHTML = SCENARIOS.map(s => {
+    const cap = limit(c, pct, s.size);
+    const people = s.size === 1 ? "one person" : s.size === 2 ? "two people" : "four people";
+    let sentence, detail, extra = () => "";
+    if (s.earners === 1) {
+      const b = bestSingle(list, cap);
+      const who = s.size === 1 ? "a person living alone" : "a single parent and child";
+      if (b) {
+        sentence = `In ${place}, housing for ${lvlText} could be a home for ${who}, with ${s.size === 1 ? "that person" : "the parent"} working as ${article(esc(b.job.title))} and the household earning a maximum of ${fmt(cap)}.`;
+        detail = `The median wage for ${article(esc(b.job.title))} in this area is ${fmt(b.w.value)}.`;
+      } else if (list.length) {
+        /* No listed job fits: describe a minimum wage earner instead. */
+        const mw = minWage(c), hours = Math.floor(cap / (mw * 52)), fullTime = hours >= 40;
+        const whoShort = s.size === 1 ? "living alone" : "with one child";
+        sentence = fullTime
+          ? `At ${pct}% of AMI in ${place}, a full-time minimum wage earner ${whoShort} would be eligible, with a maximum household income of ${fmt(cap)}.`
+          : `At ${pct}% of AMI in ${place}, a part-time minimum wage earner ${whoShort}, working up to ${hours} hours a week, would be eligible, with a maximum household income of ${fmt(cap)}.`;
+        detail = `None of the listed jobs has a local median wage at or below this limit. ${fullTime ? `A full-time worker at New York's minimum wage of ${fmtRate(mw)} an hour earns ${fmt(mw * 2080)}.` : `At New York's minimum wage of ${fmtRate(mw)} an hour, ${hours} hours a week comes to ${fmt(mw * hours * 52)} a year.`}`;
+        extra = () => minWageNote();
+      } else {
+        sentence = `In ${place}, housing for ${lvlText} could be a home for ${who} earning a maximum of ${fmt(cap)}.`;
+        detail = `No local wage data is available for this area.`;
+      }
+    } else {
+      const p = bestPair(list, cap), ph = p ? null : bestHalfPair(list, cap), hh = p || ph ? null : bestTwoHalf(list, cap);
+      if (p) {
+        sentence = `In ${place}, housing for ${lvlText} could be a home for a family of four with two earners, ${article(esc(p.a.job.title))} and ${article(esc(p.b.job.title))}, earning a maximum of ${fmt(cap)}.`;
+        detail = `Their median wages in this area are ${fmt(p.a.w.value)} and ${fmt(p.b.w.value)}, a combined ${fmt(p.sum)}.`;
+      } else if (ph) {
+        sentence = `In ${place}, housing for ${lvlText} could be a home for a family of four with two earners, a full-time ${esc(ph.a.job.title)} and a half-time ${esc(ph.b.job.title)}, earning a maximum of ${fmt(cap)}.`;
+        detail = `No two full-time jobs in this list fit under the limit. The median wage for a full-time ${esc(ph.a.job.title)} in this area is ${fmt(ph.a.w.value)}; a half-time ${esc(ph.b.job.title)} earns about ${fmt(ph.b.w.value / 2)}, half the full-time median of ${fmt(ph.b.w.value)}. Combined: ${fmt(ph.sum)}.`;
+        extra = () => halfNote();
+      } else if (hh) {
+        sentence = `In ${place}, housing for ${lvlText} could be a home for a family of four with two half-time earners, ${article(esc(hh.a.job.title))} and ${article(esc(hh.b.job.title))}, earning a maximum of ${fmt(cap)}.`;
+        detail = `No full-time job in this list fits alongside a second earner. Working half-time, ${article(esc(hh.a.job.title))} earns about ${fmt(hh.a.w.value / 2)} and ${article(esc(hh.b.job.title))} about ${fmt(hh.b.w.value / 2)}, half of each full-time median. Combined: ${fmt(hh.sum)}.`;
+        extra = () => halfNote();
+      } else {
+        const mw = minWage(c), hours = Math.floor(cap / (mw * 52));
+        sentence = `At ${pct}% of AMI in ${place}, a family of four with two part-time minimum wage earners, working up to ${hours} hours a week in total, would be eligible, with a maximum household income of ${fmt(cap)}.`;
+        detail = `Even two half-time jobs from this list earn more than this limit. At New York's minimum wage of ${fmtRate(mw)} an hour, ${hours} hours a week comes to ${fmt(mw * hours * 52)} a year.`;
+        extra = () => halfNote() + minWageNote();
+      }
+    }
+    return `<div class="scenario"><div class="who">${s.who} · household of ${s.size}</div>
+      <p class="sentence" data-copy>${sentence}</p><p class="detail">${detail}${refs()}${extra()}</p></div>`;
+  }).join("");
+
+  const caps = SCENARIOS.map(s => `${s.size === 1 ? "1 person" : s.size + " people"}: ${fmt(limit(c, pct, s.size))}`).join(" · ");
+  $("limits").innerHTML = `Income limits at ${esc(lvl.label)} in ${place}: ${caps}.${hudNote(c)}${isHpd ? hpdNote() : ""}`;
+
+  const area = D.wageAreas[c.wage];
+  let rows = `<thead><tr><th scope="col">Job</th><th scope="col" class="num">Median annual wage</th><th scope="col">Wage area</th></tr></thead><tbody>`;
+  const groups = [...new Set(D.jobs.map(j => j.group))];
+  for (const g of groups) {
+    rows += `<tr class="group"><td colspan="3">${esc(g)}</td></tr>`;
+    for (const j of D.jobs.filter(x => x.group === g)) {
+      const w = wage(c, j);
+      if (w.local) {
+        rows += `<tr><td>${esc(j.blsTitle)}</td><td class="num">${fmt(w.value)}</td><td><span class="src">${esc(area.name)}</span>${wageNote(c)}</td></tr>`;
+      } else {
+        const why = w.why === "unreliable" ? reliabilityNote() : "";
+        const txt = w.state ? `Local data not available. Statewide median wage is ${fmt(w.state)}.` : "Local data not available. No statewide median is published.";
+        rows += `<tr><td>${esc(j.blsTitle)}</td><td class="num">–</td><td><span class="na">${txt}</span>${why}${w.state ? stateNote() : ""}</td></tr>`;
+      }
+    }
+  }
+  $("wages").innerHTML = rows + "</tbody>";
+  reliabilityNote();
+
+  notes.push({ key: "data", html: `Data status: HUD FY${esc(D.hud.year)} income limits; BLS OEWS ${esc(D.bls.period)} wages; NYS DOL wage file dated ${fnDate(D.nysdol.fileDate)}. Figures last changed ${fnDate(D.updated)}.${usingSaved && HAS_FEED ? " The update feed could not be reached, so this page is showing its saved copy." : ""} Program rules vary; confirm limits with the agency running a program.` });
+  $("notes").innerHTML = notes.map((n, i) => `<li id="n${i + 1}">${n.html}</li>`).join("");
+  $("credit").innerHTML = `Built by Build Upstream Solutions. The code is public and free to copy: <a href="https://github.com/robertfholbrook-creator/NY-Layman-AMI" target="_blank" rel="noopener">GitHub repository</a>.`;
+}
+
+function fillLevels(want) {
+  const c = county(), prev = want || +$("level").value || 50, opts = levels(c);
+  let pick = opts.find(l => l.pct === prev);
+  if (!pick) {
+    pick = HUD_LEVELS.reduce((a, b) => Math.abs(b.pct - prev) < Math.abs(a.pct - prev) ? b : a);
+    $("notice").textContent = `${prev}% of AMI is offered for the five boroughs only, so the level changed to ${pick.pct}%.`;
+  } else $("notice").textContent = "";
+  $("level").innerHTML = opts.map(l => `<option value="${l.pct}">${esc(l.label)}</option>`).join("");
+  $("level").value = pick.pct;
+}
+
+function init() {
+  $("county").innerHTML = D.counties.map(c => `<option value="${c.fips}">${esc(c.name)}${c.hpd ? " (NYC)" : ""}</option>`).join("");
+  const start = D.counties.find(c => c.fips === params.get("county")) || D.counties.find(c => c.fips === "36001") || D.counties[0];
+  $("county").value = start.fips;
+  fillLevels(+params.get("level") || 50); render();
+}
+$("county").addEventListener("change", () => { fillLevels(); render(); });
+$("level").addEventListener("change", () => { $("notice").textContent = ""; render(); });
+$("copy").addEventListener("click", async () => {
+  const text = [...document.querySelectorAll("[data-copy]")].map(p => p.textContent.trim()).join("\n\n");
+  try { await navigator.clipboard.writeText(text); $("copy").textContent = "Copied"; } catch (e) { $("copy").textContent = "Copy failed; select the text instead"; }
+  setTimeout(() => { $("copy").textContent = "Copy the three sentences"; }, 2500);
+});
+
+(async () => {
+  if (HAS_FEED) {
+    try {
+      const ctl = new AbortController(); setTimeout(() => ctl.abort(), 8000);
+      const r = await fetch(DATA_URL, { signal: ctl.signal, cache: "no-cache" });
+      const d = await r.json();
+      if (valid(d)) { D = d; usingSaved = false; }
+    } catch (e) { /* keep the saved copy */ }
+  }
+  if (!valid(D)) { document.querySelector("main").insertAdjacentHTML("beforeend", "<p>The figures could not be loaded.</p>"); return; }
+  init();
+})();
+</script>
+</body>
+</html>

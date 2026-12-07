@@ -1,0 +1,52 @@
+# Checks HUD, BLS and NYS DOL every month and publishes new figures to every copy of the tool.
+#
+# Runs build/build_data.py, which writes docs/ny-laymans-ami-data.json (the feed every copy of the tool loads)
+# and docs/index.html (the tool). GitHub Pages serves the docs folder.
+# If any source fails the script's checks, this run fails, nothing is published, and GitHub emails you.
+#
+# Setup (once): add your HUD USER token as a repository secret named HUD_TOKEN and your BLS key as BLS_API_KEY,
+# then turn on GitHub Pages for the main branch's /docs folder. SETUP.md has the steps.
+name: Update data
+
+on:
+  schedule:
+    - cron: "17 11 3 * *"   # the 3rd of each month, 11:17 UTC (early morning in New York)
+  workflow_dispatch:         # adds a "Run workflow" button on the Actions tab
+
+permissions:
+  contents: write            # lets the job commit the updated files
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Pull figures and rebuild
+        env:
+          HUD_TOKEN: ${{ secrets.HUD_TOKEN }}
+          BLS_API_KEY: ${{ secrets.BLS_API_KEY }}
+          # The feed's public address on GitHub Pages; built into the page so every copy knows where to look.
+          DATA_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/ny-laymans-ami-data.json
+        run: python build/build_data.py
+
+      - name: Publish
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add docs
+          if git diff --cached --quiet; then
+            echo "Nothing to publish."
+          else
+            git commit -m "Data check $(date -u +%F)"
+            git push
+          fi
