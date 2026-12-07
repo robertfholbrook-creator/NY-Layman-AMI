@@ -253,6 +253,9 @@ def main():
     if not hud_token:
         raise SystemExit("No HUD token. On GitHub, add the HUD_TOKEN repository secret (SETUP.md); "
                          "on your own computer, put the token in hud_token.txt.")
+    if not bls_key and os.environ.get("GITHUB_ACTIONS") == "true":
+        raise SystemExit("No BLS key. Add the BLS_API_KEY repository secret (SETUP.md, step 3). "
+                         "Without a key BLS allows 25 requests a day, fewer than one build needs.")
     config = json.loads(CONFIG.read_text()) if CONFIG.exists() else {}
     data_url = os.environ.get("DATA_URL") or config.get("data_url", "")
     jobs = json.loads((BUILD / "occupations.json").read_text(encoding="utf-8"))["jobs"]
